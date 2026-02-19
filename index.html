@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel Econômico</title>
 
+<!-- Biblioteca de Ícones -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+
 <style>
 :root {
     --bg: #f5f5f7;
-    --card: rgba(255,255,255,0.7);
+    --card: rgba(255,255,255,0.75);
     --text: #1d1d1f;
     --subtext: #6e6e73;
     --primary: #0071e3;
-    --primary-hover: #005bb5;
 }
 
 * {
@@ -33,22 +35,97 @@ body {
 
 .container {
     width: 100%;
-    max-width: 520px;
-    padding: 40px;
+    max-width: 580px;
+    padding: 45px;
     border-radius: 24px;
     background: var(--card);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.08);
     text-align: center;
 }
 
 h1 {
     font-size: 24px;
     font-weight: 600;
-    margin-bottom: 30px;
+    margin-bottom: 40px;
 }
 
+/* MENU DE ÍCONES */
+.icon-menu {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.icon {
+    flex: 1;
+    padding: 25px 10px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(.25,.8,.25,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.icon i {
+    font-size: 28px;
+    color: var(--primary);
+    transition: 0.3s;
+}
+
+.icon span {
+    display: block;
+    font-size: 13px;
+    margin-top: 10px;
+    color: var(--subtext);
+}
+
+/* Hover estilo animação de abas Linux */
+.icon:hover {
+    transform: translateY(-10px) scale(1.07);
+    box-shadow: 0 25px 40px rgba(0,0,0,0.18);
+}
+
+.icon:hover i {
+    transform: scale(1.15);
+}
+
+/* Efeito clique ripple */
+.icon::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(0,113,227,0.15);
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.icon.active::after {
+    animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 0.6;
+        transform: scale(0);
+    }
+    100% {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+/* FORM */
 label {
     display: block;
     text-align: left;
@@ -64,14 +141,6 @@ input[type="file"] {
     border: 1px solid #d2d2d7;
     background: #fff;
     margin-bottom: 20px;
-    cursor: pointer;
-}
-
-.file-info {
-    font-size: 13px;
-    color: var(--subtext);
-    margin-bottom: 15px;
-    text-align: left;
 }
 
 button {
@@ -84,47 +153,12 @@ button {
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: 0.25s;
 }
 
 button:hover {
-    background: var(--primary-hover);
-}
-
-.links {
-    margin-top: 30px;
-    text-align: left;
-}
-
-.links a {
-    display: block;
-    text-decoration: none;
-    color: var(--primary);
-    font-size: 14px;
-    margin-bottom: 8px;
-    transition: 0.2s;
-}
-
-.links a:hover {
-    text-decoration: underline;
-}
-
-.toast {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    background: #1d1d1f;
-    color: white;
-    padding: 14px 20px;
-    border-radius: 14px;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: 0.3s ease;
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.04);
+    box-shadow: 0 15px 30px rgba(0,113,227,0.3);
 }
 </style>
 </head>
@@ -132,57 +166,45 @@ button:hover {
 <body>
 
 <div class="container">
-    <h1>Upload de Dados Econômicos</h1>
 
-    <form id="uploadForm">
+    <h1>Painel Econômico</h1>
+
+    <div class="icon-menu">
+        <div class="icon" onclick="navigate(this, '/consultar')">
+            <i class="ri-database-2-line"></i>
+            <span>Consultar</span>
+        </div>
+
+        <div class="icon" onclick="navigate(this, '/graficos')">
+            <i class="ri-bar-chart-box-line"></i>
+            <span>Gráficos</span>
+        </div>
+
+        <div class="icon" onclick="navigate(this, '/correlacao')">
+            <i class="ri-node-tree"></i>
+            <span>Correlação</span>
+        </div>
+    </div>
+
+    <form>
         <label>Arquivo de Inadimplência</label>
-        <input type="file" id="inadimplencia">
-        <div class="file-info" id="infoInad"></div>
+        <input type="file">
 
         <label>Arquivo de Taxa Selic</label>
-        <input type="file" id="selic">
-        <div class="file-info" id="infoSelic"></div>
+        <input type="file">
 
         <button type="submit">Fazer Upload</button>
     </form>
 
-    <div class="links">
-        <a href="/consultar">Consultar dados armazenados</a>
-        <a href="/graficos">Ver gráficos</a>
-        <a href="/editar_inadimplencia">Editar dados de inadimplência</a>
-        <a href="/correlacao">Analisar correlação</a>
-    </div>
 </div>
 
-<div class="toast" id="toast">Upload realizado com sucesso!</div>
-
 <script>
-const inadInput = document.getElementById("inadimplencia");
-const selicInput = document.getElementById("selic");
-const infoInad = document.getElementById("infoInad");
-const infoSelic = document.getElementById("infoSelic");
-const form = document.getElementById("uploadForm");
-const toast = document.getElementById("toast");
-
-inadInput.addEventListener("change", () => {
-    if (inadInput.files.length > 0) {
-        infoInad.textContent = "Selecionado: " + inadInput.files[0].name;
-    }
-});
-
-selicInput.addEventListener("change", () => {
-    if (selicInput.files.length > 0) {
-        infoSelic.textContent = "Selecionado: " + selicInput.files[0].name;
-    }
-});
-
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    toast.classList.add("show");
+function navigate(element, url) {
+    element.classList.add("active");
     setTimeout(() => {
-        toast.classList.remove("show");
-    }, 3000);
-});
+        window.location.href = url;
+    }, 300);
+}
 </script>
 
 </body>
