@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Econômico</title>
+
+<style>
+:root {
+    --bg: #f5f5f7;
+    --card: rgba(255,255,255,0.7);
+    --text: #1d1d1f;
+    --subtext: #6e6e73;
+    --primary: #0071e3;
+    --primary-hover: #005bb5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #f5f5f7, #e9e9ee);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text);
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px;
+    border-radius: 24px;
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    color: var(--subtext);
+    margin-bottom: 6px;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid #d2d2d7;
+    background: #fff;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.file-info {
+    font-size: 13px;
+    color: var(--subtext);
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 16px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: var(--primary-hover);
+}
+
+.links {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.links a {
+    display: block;
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 14px;
+    margin-bottom: 8px;
+    transition: 0.2s;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #1d1d1f;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Upload de Dados Econômicos</h1>
+
+    <form id="uploadForm">
+        <label>Arquivo de Inadimplência</label>
+        <input type="file" id="inadimplencia">
+        <div class="file-info" id="infoInad"></div>
+
+        <label>Arquivo de Taxa Selic</label>
+        <input type="file" id="selic">
+        <div class="file-info" id="infoSelic"></div>
+
+        <button type="submit">Fazer Upload</button>
+    </form>
+
+    <div class="links">
+        <a href="/consultar">Consultar dados armazenados</a>
+        <a href="/graficos">Ver gráficos</a>
+        <a href="/editar_inadimplencia">Editar dados de inadimplência</a>
+        <a href="/correlacao">Analisar correlação</a>
+    </div>
+</div>
+
+<div class="toast" id="toast">Upload realizado com sucesso!</div>
+
+<script>
+const inadInput = document.getElementById("inadimplencia");
+const selicInput = document.getElementById("selic");
+const infoInad = document.getElementById("infoInad");
+const infoSelic = document.getElementById("infoSelic");
+const form = document.getElementById("uploadForm");
+const toast = document.getElementById("toast");
+
+inadInput.addEventListener("change", () => {
+    if (inadInput.files.length > 0) {
+        infoInad.textContent = "Selecionado: " + inadInput.files[0].name;
+    }
+});
+
+selicInput.addEventListener("change", () => {
+    if (selicInput.files.length > 0) {
+        infoSelic.textContent = "Selecionado: " + selicInput.files[0].name;
+    }
+});
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    toast.classList.add("show");
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+});
+</script>
+
+</body>
+</html>
